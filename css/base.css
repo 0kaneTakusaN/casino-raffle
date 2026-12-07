@@ -1,19 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Shippori+Mincho+B1:wght@500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Cinzel:wght@700;900&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap');
 
 :root {
-  --felt-1: #13684a;
-  --felt-2: #0b4231;
-  --felt-3: #04211a;
-  --gold-1: #fbefb8;
-  --gold-2: #d4af37;
-  --gold-3: #a07a1c;
-  --gold-4: #5e450c;
-  --ink: #f3ecd6;
-  --ink-dim: #a9bfae;
-  --card-red: #c8102e;
+  --bg-1: #5c0016;
+  --bg-2: #22000a;
+  --bg-3: #070003;
+  --gold-1: #fff4c2;
+  --gold-2: #ffc933;
+  --gold-3: #c98a12;
+  --gold-4: #6b4205;
+  --neon-red: #ff2a4f;
+  --neon-pink: #ff4fd8;
+  --neon-gold: #ffd84d;
+  --neon-cyan: #3ff2ff;
+  --ink: #fff5e8;
+  --ink-dim: #d7a9b2;
+  --panel: rgba(20, 0, 6, .72);
+  --card-red: #d0102e;
   --card-black: #15151a;
-  --font-deco: 'Cinzel', 'Shippori Mincho B1', 'Yu Mincho', serif;
-  --font-jp: 'Shippori Mincho B1', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  --font-deco: 'Bungee', 'Dela Gothic One', sans-serif;
+  --font-neon: 'Dela Gothic One', 'Bungee', sans-serif;
+  --font-card: 'Cinzel', 'Times New Roman', serif;
+  --font-jp: 'Zen Kaku Gothic New', 'Yu Gothic', 'Hiragino Sans', sans-serif;
   --font-suit: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', serif;
 }
 
@@ -22,38 +29,96 @@ html, body { margin: 0; height: 100%; }
 body {
   font-family: var(--font-jp);
   color: var(--ink);
-  background: var(--felt-3);
+  background: var(--bg-3);
   -webkit-font-smoothing: antialiased;
 }
 [hidden] { display: none !important; }
 
-/* フェルトのテーブル */
-.felt {
+/* ラスベガスの夜：深紅のスポットライト＋放射状の光＋きらめき */
+.vegas {
   background:
-    radial-gradient(ellipse at 50% 35%, var(--felt-1) 0%, var(--felt-2) 50%, var(--felt-3) 100%);
+    radial-gradient(ellipse 70% 55% at 50% 40%, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
   background-attachment: fixed;
 }
-.felt::before {
+.vegas::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background-image:
-    repeating-radial-gradient(circle at 17% 23%, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px),
-    repeating-radial-gradient(circle at 71% 67%, rgba(0, 0, 0, .05) 0 1px, transparent 1px 4px);
   z-index: 0;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 40%, rgba(255, 200, 60, .045) 0 4deg, transparent 4deg 12deg);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 70%);
 }
+.vegas::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 240, 200, .55) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255, 120, 160, .4) 0 1px, transparent 1.5px);
+  background-size: 140px 140px, 90px 90px;
+  background-position: 0 0, 45px 60px;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: .35; } to { opacity: .9; } }
 
 .gold-text {
-  background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-3) 62%, var(--gold-1) 100%);
+  background: linear-gradient(180deg, #fffbe6 0%, var(--gold-2) 42%, var(--gold-3) 58%, #fff0a8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.deco { font-family: var(--font-deco); letter-spacing: .08em; }
+.deco { font-family: var(--font-deco); letter-spacing: .04em; }
 .suit { font-family: var(--font-suit); font-variant-emoji: text; }
 
-/* 金の飾り線 */
+/* ネオンサイン */
+.neon {
+  font-family: var(--font-deco);
+  color: #fff;
+  /* 光の広がりは文字サイズに比例（小さい文字がにじまないように） */
+  text-shadow:
+    0 0 .03em #fff,
+    0 0 .1em var(--nc, var(--neon-red)),
+    0 0 .22em var(--nc, var(--neon-red)),
+    0 0 .45em var(--nc, var(--neon-red));
+}
+.neon.pink { --nc: var(--neon-pink); }
+.neon.gold { --nc: #ff9d00; color: #ffe680; }
+.neon.cyan { --nc: var(--neon-cyan); }
+.neon.flicker { animation: flicker 6s linear infinite; }
+@keyframes flicker {
+  0%, 18%, 20%, 50%, 52%, 100% { opacity: 1; }
+  19%, 51% { opacity: .55; }
+}
+
+/* 電球が流れるマーキー枠：.marquee > .marquee-inner */
+.marquee {
+  --bulb: 20px;
+  position: relative;
+  padding: var(--bulb);
+  border-radius: calc(var(--bulb) * .9);
+  background:
+    radial-gradient(circle, #fffbe6 0 18%, var(--neon-gold) 28%, rgba(255, 170, 0, .35) 42%, transparent 52%) 0 0 / var(--bulb) var(--bulb),
+    linear-gradient(180deg, #7a0a1e, #3a0410);
+  box-shadow: 0 0 0 2px var(--gold-3), 0 0 26px rgba(255, 190, 40, .45), 0 10px 30px rgba(0, 0, 0, .6);
+  animation: chase .5s steps(1) infinite;
+}
+.marquee-inner {
+  position: relative;
+  border-radius: calc(var(--bulb) * .45);
+  background: linear-gradient(180deg, #1c0007, #0a0003);
+  box-shadow: inset 0 0 0 2px var(--gold-3), inset 0 0 24px rgba(0, 0, 0, .8);
+}
+@keyframes chase {
+  0% { background-position: 0 0, 0 0; }
+  50% { background-position: calc(var(--bulb) / 2) 0, 0 0; }
+}
+
+/* 飾り線 */
 .ornament {
   display: flex;
   align-items: center;
@@ -63,29 +128,37 @@ body {
 .ornament::before, .ornament::after {
   content: '';
   flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-red), var(--gold-2), var(--neon-red), transparent);
+  box-shadow: 0 0 8px var(--neon-red);
 }
 
 /* ボタン */
 .btn {
   font-family: var(--font-jp);
-  font-weight: 800;
+  font-weight: 900;
   font-size: 1rem;
-  border: 1px solid var(--gold-1);
-  color: #2a1e05;
-  background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+  border: 2px solid #fff3b0;
+  color: #3a1400;
+  background: linear-gradient(180deg, #fff3b0, var(--gold-2) 50%, var(--gold-3));
   padding: .6em 1.5em;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 2px 0 var(--gold-4), 0 6px 16px rgba(0, 0, 0, .4);
+  box-shadow: 0 3px 0 var(--gold-4), 0 0 18px rgba(255, 200, 50, .45), 0 6px 16px rgba(0, 0, 0, .5);
   transition: transform .1s, filter .2s;
   white-space: nowrap;
 }
-.btn:hover:not(:disabled) { filter: brightness(1.08); }
-.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 var(--gold-4), 0 3px 8px rgba(0, 0, 0, .4); }
-.btn:disabled { filter: grayscale(.9) brightness(.55); cursor: not-allowed; }
-.btn.ghost { background: rgba(0, 0, 0, .35); color: var(--gold-1); border-color: var(--gold-3); box-shadow: none; }
+.btn:hover:not(:disabled) { filter: brightness(1.1); }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--gold-4), 0 0 12px rgba(255, 200, 50, .4); }
+.btn:disabled { filter: grayscale(.9) brightness(.5); cursor: not-allowed; }
+.btn.ghost { background: rgba(0, 0, 0, .45); color: var(--gold-1); border-color: var(--gold-3); box-shadow: none; }
+.btn.red {
+  background: linear-gradient(180deg, #ff6b83, #e0103a 50%, #8c0020);
+  color: #fff;
+  border-color: #ffc2cd;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+  box-shadow: 0 3px 0 #4d0012, 0 0 22px rgba(255, 42, 79, .7), 0 6px 16px rgba(0, 0, 0, .5);
+}
 .btn.danger { background: linear-gradient(180deg, #e8667a, #a3132b); color: #fff; border-color: #f2a0aa; box-shadow: 0 2px 0 #5c0715, 0 6px 16px rgba(0, 0, 0, .4); }
 .btn.small { font-size: .85rem; padding: .4em 1em; }
 
@@ -95,10 +168,10 @@ body {
 .mode-badge {
   position: fixed;
   left: 50%;
-  top: 0;
+  bottom: 0;
   transform: translateX(-50%);
   z-index: 100;
-  border-radius: 0 0 6px 6px !important;
+  border-radius: 6px 6px 0 0 !important;
   opacity: .8;
   background: rgba(200, 16, 46, .85);
   color: #fff;
@@ -152,9 +225,9 @@ body {
   transform: rotateY(180deg);
   border: calc(var(--cw) * .035) solid #f6efdc;
   background:
-    repeating-linear-gradient(45deg, rgba(212, 175, 55, .3) 0 1.5px, transparent 1.5px 11px),
-    repeating-linear-gradient(-45deg, rgba(212, 175, 55, .3) 0 1.5px, transparent 1.5px 11px),
-    radial-gradient(circle at 50% 50%, #9a1530, #4a0714);
+    repeating-linear-gradient(45deg, rgba(255, 201, 51, .32) 0 1.5px, transparent 1.5px 11px),
+    repeating-linear-gradient(-45deg, rgba(255, 201, 51, .32) 0 1.5px, transparent 1.5px 11px),
+    radial-gradient(circle at 50% 50%, #2b2b30, #050506);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -177,11 +250,11 @@ body {
   height: calc(var(--cw) * .5);
   border-radius: 50%;
   border: calc(var(--cw) * .012) solid var(--gold-2);
-  background: radial-gradient(circle, #6e0d20, #33040d);
+  background: radial-gradient(circle, #c8102e, #5a0014);
   display: flex;
   align-items: center;
   justify-content: center;
-  text-shadow: 0 0 6px rgba(212, 175, 55, .5);
+  text-shadow: 0 0 6px rgba(255, 201, 51, .6);
 }
 .corner {
   position: absolute;
@@ -189,7 +262,7 @@ body {
   flex-direction: column;
   align-items: center;
   line-height: 1;
-  font-family: var(--font-deco);
+  font-family: var(--font-card);
   font-weight: 700;
   font-size: calc(var(--cw) * .13);
   z-index: 1;
@@ -207,7 +280,7 @@ body {
 }
 .big-suit { font-size: calc(var(--cw) * .4); line-height: 1; }
 .big-num {
-  font-family: var(--font-deco);
+  font-family: var(--font-card);
   font-weight: 900;
   font-size: calc(var(--cw) * .34);
   line-height: 1.05;
@@ -215,7 +288,7 @@ body {
 
 /* 当選時の金の光 */
 .pcard.glow .pcard-front {
-  box-shadow: 0 0 0 calc(var(--cw) * .02) var(--gold-2), 0 0 calc(var(--cw) * .25) rgba(251, 239, 184, .75), 0 calc(var(--cw) * .04) calc(var(--cw) * .12) rgba(0, 0, 0, .55);
+  box-shadow: 0 0 0 calc(var(--cw) * .02) var(--gold-2), 0 0 calc(var(--cw) * .3) rgba(255, 216, 77, .85), 0 calc(var(--cw) * .04) calc(var(--cw) * .12) rgba(0, 0, 0, .55);
 }
 
 /* ログイン画面 */
@@ -226,13 +299,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(2, 18, 13, .85);
+  background: rgba(10, 0, 4, .88);
 }
 .login-box {
   width: min(380px, 92vw);
   padding: 28px;
   border-radius: 14px;
-  background: linear-gradient(180deg, #0d4a36, #062b20);
+  background: linear-gradient(180deg, #3a0612, #14000a);
   border: 1px solid var(--gold-3);
   box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
   display: flex;

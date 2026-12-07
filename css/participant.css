@@ -11,9 +11,9 @@
 }
 
 .p-header { margin-bottom: 14px; }
-.p-casino { font-size: 1.7rem; font-weight: 900; line-height: 1.2; }
-.p-header .ornament { font-size: .8rem; margin: 6px 0; }
-.p-title { font-size: 1.1rem; font-weight: 700; color: var(--gold-1); }
+.p-casino { font-size: 1.9rem; line-height: 1.2; }
+.p-header .ornament { font-size: .8rem; margin: 8px 0; }
+.p-title { font-family: var(--font-neon); font-size: 1.2rem; letter-spacing: .06em; }
 
 main { flex: 1; }
 
@@ -21,29 +21,32 @@ main { flex: 1; }
 .card-holder { display: flex; justify-content: center; }
 .card-holder .pcard { --cw: min(52vw, 220px); }
 .p-code {
-  font-family: var(--font-deco);
-  font-size: 2.2rem;
+  font-family: var(--font-card);
+  font-size: 2.3rem;
   font-weight: 900;
   margin: 14px 0 6px;
   letter-spacing: .1em;
-  color: var(--gold-1);
+  color: #fff;
+  text-shadow: 0 0 .1em var(--neon-gold), 0 0 .3em #ff9d00;
 }
 
 .status {
   margin: 14px 0;
   padding: 14px 12px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, .3);
-  border: 1px solid rgba(212, 175, 55, .35);
+  background: var(--panel);
+  border: 2px solid rgba(63, 242, 255, .5);
+  box-shadow: 0 0 10px rgba(63, 242, 255, .25);
   font-size: 1.05rem;
   line-height: 1.6;
   font-weight: 700;
 }
-.status.live { border-color: var(--gold-2); box-shadow: 0 0 18px rgba(212, 175, 55, .25); }
+.status.live { border-color: var(--neon-cyan); box-shadow: 0 0 16px rgba(63, 242, 255, .55), inset 0 0 10px rgba(63, 242, 255, .2); }
 .status.drawing {
+  font-family: var(--font-neon);
   font-size: 1.5rem;
-  color: var(--gold-1);
-  border-color: var(--gold-2);
+  color: #fff;
+  border-color: var(--neon-pink);
   animation: pulse 0.8s ease-in-out infinite;
 }
 .dots::after { content: ''; animation: dots 1.2s steps(4) infinite; }
@@ -51,8 +54,8 @@ main { flex: 1; }
   0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; }
 }
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 0 10px rgba(212, 175, 55, .3); }
-  50% { box-shadow: 0 0 28px rgba(251, 239, 184, .7); }
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 79, 216, .35); }
+  50% { box-shadow: 0 0 30px rgba(255, 79, 216, .85); }
 }
 
 .pcard.shaking { animation: shake .35s ease-in-out infinite; }
@@ -62,16 +65,10 @@ main { flex: 1; }
   75% { transform: rotate(2.5deg) translateY(-3px); }
 }
 
-.won-banner {
-  margin: 14px 0 0;
-  padding: 16px 12px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(212, 175, 55, .22), rgba(0, 0, 0, .35));
-  border: 2px solid var(--gold-2);
-  box-shadow: 0 0 24px rgba(212, 175, 55, .35);
-}
-.won-head { font-size: 1.8rem; font-weight: 900; }
-.won-prize { font-size: 1.5rem; font-weight: 800; color: var(--gold-1); margin-top: 4px; }
+.won-banner { --bulb: 16px; margin: 14px 0 0; }
+.won-inner { padding: 14px 12px; }
+.won-head { font-size: 2rem; }
+.won-prize { font-family: var(--font-neon); font-size: 1.6rem; margin-top: 4px; }
 .won-item { font-size: 1.05rem; margin-top: 4px; }
 .won-note { margin-top: 10px; font-size: .9rem; color: var(--ink); background: rgba(200, 16, 46, .5); border-radius: 8px; padding: 6px; }
 
@@ -86,8 +83,8 @@ main { flex: 1; }
   height: 44px;
   margin: 0 auto 12px;
   border-radius: 50%;
-  border: 4px solid rgba(212, 175, 55, .25);
-  border-top-color: var(--gold-2);
+  border: 4px solid rgba(255, 42, 79, .25);
+  border-top-color: var(--neon-red);
   animation: spin 1s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -100,7 +97,7 @@ main { flex: 1; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle, rgba(60, 40, 0, .96), rgba(0, 0, 0, .98));
+  background: radial-gradient(circle, rgba(110, 0, 30, .97), rgba(0, 0, 0, .99));
   animation: fadein .4s ease;
   overflow: hidden;
 }
@@ -108,13 +105,13 @@ main { flex: 1; }
   position: absolute;
   width: 220vmax;
   height: 220vmax;
-  background: repeating-conic-gradient(from 0deg, rgba(251, 239, 184, .16) 0 8deg, transparent 8deg 20deg);
+  background: repeating-conic-gradient(from 0deg, rgba(255, 216, 77, .2) 0 7deg, rgba(255, 79, 216, .08) 7deg 10deg, transparent 10deg 20deg);
   animation: rotate 14s linear infinite;
 }
 .win-box { position: relative; text-align: center; padding: 20px; animation: pop .6s cubic-bezier(.2, 1.6, .4, 1); }
-.win-title { font-size: 2.8rem; font-weight: 900; line-height: 1.1; }
-.win-sub { font-size: 1.1rem; font-weight: 700; margin: 6px 0 10px; }
-.win-prize { font-size: 2.2rem; font-weight: 800; }
+.win-title { font-size: 3rem; line-height: 1.1; animation: flicker 3s linear infinite; }
+.win-sub { font-size: 1.1rem; font-weight: 900; margin: 8px 0 10px; }
+.win-prize { font-family: var(--font-neon); font-size: 2.3rem; }
 .win-item { font-size: 1.1rem; margin: 4px 0 16px; }
 .win-card { display: flex; justify-content: center; margin-bottom: 20px; }
 .win-card .pcard { --cw: min(40vw, 170px); }

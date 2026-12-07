@@ -13,9 +13,10 @@
   align-items: center;
   padding-bottom: 14px;
   margin-bottom: 18px;
-  border-bottom: 1px solid var(--gold-3);
+  border-bottom: 2px solid var(--neon-red);
+  box-shadow: 0 6px 12px -8px var(--neon-red);
 }
-.a-logo { font-size: 1.8rem; font-weight: 900; }
+.a-logo { font-size: 1.8rem; }
 .a-sub { color: var(--ink-dim); font-size: .9rem; }
 .a-head-actions { display: flex; gap: 10px; align-items: center; }
 a.btn { text-decoration: none; display: inline-block; }
@@ -26,8 +27,8 @@ a.btn { text-decoration: none; display: inline-block; }
   gap: 16px;
 }
 .panel {
-  background: rgba(0, 0, 0, .32);
-  border: 1px solid rgba(212, 175, 55, .35);
+  background: var(--panel);
+  border: 1px solid rgba(255, 201, 51, .35);
   border-radius: 14px;
   padding: 18px 20px;
   min-width: 0;
@@ -83,7 +84,7 @@ a.btn { text-decoration: none; display: inline-block; }
   color: #222;
 }
 .issued .help { color: #555; }
-.issued-code { font-family: var(--font-deco); font-size: 3.4rem; font-weight: 900; line-height: 1.1; }
+.issued-code { font-family: var(--font-card); font-size: 3.4rem; font-weight: 900; line-height: 1.1; }
 .issued-code.red { color: var(--card-red); }
 
 input[type=text], input[type=number], input[type=email], input[type=password] {
@@ -129,7 +130,7 @@ table.list { width: 100%; border-collapse: collapse; font-size: .95rem; }
 table.list th {
   position: sticky;
   top: 0;
-  background: #062b20;
+  background: #2a0510;
   text-align: left;
   font-weight: 500;
   font-size: .8rem;
@@ -141,7 +142,7 @@ table.list tr.won td { background: rgba(212, 175, 55, .1); }
 table.list td.empty { text-align: center; color: var(--ink-dim); padding: 20px; }
 .code {
   display: inline-block;
-  font-family: var(--font-deco);
+  font-family: var(--font-card);
   font-weight: 900;
   background: #fbf6e6;
   color: #15151a;

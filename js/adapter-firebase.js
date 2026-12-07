@@ -67,8 +67,12 @@ export function createFirebaseAdapter(config) {
 
     // 参加者：匿名ログイン（同じブラウザなら同じIDが続く）
     async signInParticipant() {
-      const u = await authReady;
-      if (auth.currentUser) return auth.currentUser.uid;
+      await authReady;
+      const u = auth.currentUser;
+      if (u && !u.isAnonymous) {
+        // 運営PCで参加者画面を開いても、管理者が抽選対象に入らないようにする
+        throw new Error('このブラウザは管理者としてログイン中のため、参加者として登録できません（管理画面でログアウトするか、別のスマホで開いてください）');
+      }
       if (u) return u.uid;
       const cred = await signInAnonymously(auth);
       return cred.user.uid;
