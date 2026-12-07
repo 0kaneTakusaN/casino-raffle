@@ -16,7 +16,7 @@ export function cardHTML(code, { faceDown = false, extraClass = '' } = {}) {
   return `<div class="pcard ${red ? 'red' : ''} ${faceDown ? 'face-down' : ''} ${extraClass}" data-code="${code || ''}">
     <div class="pcard-inner">
       <div class="pcard-face pcard-front">${frontInner(code)}</div>
-      <div class="pcard-face pcard-back"><div class="back-emblem">♠♥<br>♣♦</div></div>
+      <div class="pcard-face pcard-back"><div class="back-emblem"></div></div>
     </div>
   </div>`;
 }

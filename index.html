@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070003">
+  <meta name="theme-color" content="#050505">
   <title>抽選会 参加ページ</title>
+  <link rel="preload" href="images/wallpaper.jpg" as="image">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/participant.css">
 </head>
-<body class="vegas participant">
+<body class="club participant">
+  <div class="frame" aria-hidden="true"></div>
   <div class="wrap">
     <header class="p-header">
-      <div class="p-casino neon flicker" id="casinoName"></div>
-      <div class="ornament"><span class="suit">♠ ♥ ♦ ♣</span></div>
-      <div class="p-title neon gold" id="title"></div>
+      <div class="p-casino mono-text" id="casinoName"></div>
+      <span class="rule" aria-hidden="true"></span>
+      <div class="p-title" id="title"></div>
     </header>
 
     <main>
@@ -27,13 +29,11 @@
         <div class="card-holder" id="cardHolder"></div>
         <p class="p-code" id="codeText"></p>
 
-        <div class="marquee won-banner" id="wonBanner" hidden>
-          <div class="marquee-inner won-inner">
-            <div class="won-head neon pink">WINNER</div>
-            <div class="won-prize neon gold" id="wonPrize"></div>
-            <div class="won-item" id="wonItem"></div>
-            <div class="won-note">この画面を景品受付のスタッフに見せてください</div>
-          </div>
+        <div class="won-banner gold-frame" id="wonBanner" hidden>
+          <div class="won-head">WINNER</div>
+          <div class="won-prize" id="wonPrize"></div>
+          <div class="won-item" id="wonItem"></div>
+          <div class="won-note">この画面を景品受付のスタッフに見せてください</div>
         </div>
 
         <div class="status" id="status"></div>
@@ -63,9 +63,10 @@
   <div class="win-overlay" id="winOverlay" hidden>
     <div class="win-rays"></div>
     <div class="win-box">
-      <div class="win-title neon pink">JACKPOT!</div>
-      <div class="win-sub">当選おめでとうございます！</div>
-      <div class="win-prize neon gold" id="winPrize"></div>
+      <div class="win-title mono-text">CONGRATULATIONS</div>
+      <span class="rule" aria-hidden="true"></span>
+      <div class="win-sub">当選おめでとうございます</div>
+      <div class="win-prize" id="winPrize"></div>
       <div class="win-item" id="winItem"></div>
       <div class="win-card" id="winCard"></div>
       <button class="btn" id="winClose">閉じる</button>

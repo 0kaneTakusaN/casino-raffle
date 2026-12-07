@@ -8,14 +8,15 @@
   <link rel="stylesheet" href="css/screen.css">
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
-<body class="vegas screen">
+<body class="club screen">
+  <div class="frame" aria-hidden="true"></div>
   <div class="layout">
     <header class="s-header">
       <div class="s-brand">
-        <div class="s-casino neon flicker" id="casinoName"></div>
+        <div class="s-casino mono-text" id="casinoName"></div>
         <div class="s-org" id="orgName"></div>
       </div>
-      <div class="s-title neon gold" id="title"></div>
+      <div class="s-title" id="title"></div>
       <div class="s-stats">
         <div><span class="lbl">参加者</span><span class="val" id="statCount">0</span>人</div>
         <div><span class="lbl">抽選対象</span><span class="val" id="statEligible">0</span>人</div>
@@ -26,11 +27,20 @@
       <section class="stage">
         <!-- 待機中 -->
         <div class="view" id="viewWaiting">
-          <div class="marquee w-sign">
-            <div class="marquee-inner w-sign-inner">
-              <div class="w-head neon pink flicker">NEXT DRAW</div>
-              <div class="w-sub">次回の抽選会をお楽しみに</div>
-            </div>
+          <div class="w-sign">
+            <svg class="arc" viewBox="0 0 1000 150" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="mono" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff" />
+                  <stop offset="1" stop-color="#9a9a9a" />
+                </linearGradient>
+                <path id="arc-path" d="M 40 128 A 1500 1500 0 0 1 960 128" />
+              </defs>
+              <text id="arcText"><textPath id="arcTextPath" href="#arc-path" startOffset="50%" text-anchor="middle"></textPath></text>
+            </svg>
+            <span class="rule" aria-hidden="true"></span>
+            <div class="w-head">NEXT DRAW</div>
+            <div class="w-sub">次回の抽選会をお楽しみに</div>
           </div>
           <div class="w-join">
             <div class="w-qr" id="qrWaiting"></div>
@@ -44,14 +54,13 @@
 
         <!-- 抽選中 -->
         <div class="view" id="viewDraw" hidden>
-          <div class="marquee prize-banner">
-            <div class="marquee-inner pb-inner">
-              <div class="pb-round" id="pbRound"></div>
-              <div class="pb-name neon gold" id="pbName"></div>
-              <div class="pb-meta">
-                <span class="pb-item" id="pbItem"></span>
-                <span class="pb-count" id="pbCount"></span>
-              </div>
+          <div class="prize-banner">
+            <div class="pb-round" id="pbRound"></div>
+            <div class="pb-name" id="pbName"></div>
+            <span class="rule" aria-hidden="true"></span>
+            <div class="pb-meta">
+              <span class="pb-item" id="pbItem"></span>
+              <span class="pb-count" id="pbCount"></span>
             </div>
           </div>
           <div class="table-area" id="tableArea">
@@ -63,14 +72,15 @@
 
         <!-- 全賞終了 -->
         <div class="view" id="viewFinished" hidden>
-          <div class="w-head neon pink flicker">THANK YOU</div>
+          <div class="w-head">THANK YOU</div>
+          <span class="rule" aria-hidden="true"></span>
           <div class="w-sub" id="finishedText"></div>
           <p class="f-note">当選した方は、スマホの画面を景品受付で見せてください</p>
         </div>
       </section>
 
       <aside class="winners-panel">
-        <div class="wp-title neon cyan">WINNERS</div>
+        <div class="wp-title">WINNERS</div>
         <div class="wp-round" id="wpRound"></div>
         <div class="wp-list" id="winnersList"></div>
       </aside>
@@ -78,7 +88,7 @@
 
     <footer class="controls" id="controls">
       <div class="c-group">
-        <button class="btn red" id="btnStart">START</button>
+        <button class="btn" id="btnStart">START</button>
         <button class="btn ghost" id="btnNext">次の賞へ ▶</button>
         <button class="btn ghost" id="btnUndo">取り消し</button>
         <select id="prizeSelect" title="賞を選ぶ"></select>
@@ -93,7 +103,7 @@
   </div>
 
   <div class="login-overlay" id="login" hidden>
-    <form class="login-box" id="loginForm">
+    <form class="login-box gold-frame" id="loginForm">
       <h2 class="gold-text deco">ADMIN LOGIN</h2>
       <input type="email" id="loginEmail" placeholder="メールアドレス" autocomplete="username" required>
       <input type="password" id="loginPw" placeholder="パスワード" autocomplete="current-password" required>

@@ -86,6 +86,7 @@ function renderAll({ skipCards = false } = {}) {
   $('#casinoName').textContent = config.casinoName;
   $('#title').textContent = config.title;
   $('#orgName').textContent = config.orgName;
+  setArcTitle(config.casinoName);
   document.title = `${config.title} 投影画面`;
   if (!state) return;
   if (!stateInit) return onState(state);
@@ -94,6 +95,7 @@ function renderAll({ skipCards = false } = {}) {
   $('#viewWaiting').hidden = view !== 'waiting';
   $('#viewDraw').hidden = view !== 'draw';
   $('#viewFinished').hidden = view !== 'finished';
+  if (view === 'waiting') setArcTitle.fit?.();
   $('#finishedText').textContent = `第${state.session.roundNo}回 抽選会 終了 ― ご参加ありがとうございました！`;
 
   if (view === 'draw') {
@@ -108,6 +110,25 @@ function renderAll({ skipCards = false } = {}) {
   renderStats();
   renderWinners();
   renderControls();
+}
+
+// 待機画面の弧状タイトル。長い名前は弧からはみ出さないよう文字を小さくする
+let arcName = null;
+function setArcTitle(name) {
+  if (name === arcName) return;
+  arcName = name;
+  const text = $('#arcText');
+  $('#arcTextPath').textContent = name;
+  text.style.fontSize = '';
+  const fit = () => {
+    if ($('#viewWaiting').hidden) return;
+    text.style.fontSize = '';
+    const len = text.getComputedTextLength();
+    if (len > 880) text.style.fontSize = (70 * 880) / len + 'px';
+  };
+  fit();
+  document.fonts?.ready.then(fit);
+  setArcTitle.fit = fit;
 }
 
 function renderStats() {

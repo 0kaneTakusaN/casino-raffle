@@ -1,166 +1,165 @@
-@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Cinzel:wght@700;900&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap');
+/* ============================================================
+   抽選会（渡具知ダイヤモンドクラブのデザインに合わせる）
+   黒大理石 / 真鍮の金線 / トランプの白
+   フォントは刻明朝のみ（階層は大きさ・字間・色で作る）
+   ============================================================ */
+@font-face {
+  font-family: "Koku Mincho";
+  src: local("Koku Mincho"), local("KokuMincho"), local("Koku-Mincho-Regular"), local("刻明朝"),
+    url("../fonts/KokuMincho.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
-  --bg-1: #5c0016;
-  --bg-2: #22000a;
-  --bg-3: #070003;
-  --gold-1: #fff4c2;
-  --gold-2: #ffc933;
-  --gold-3: #c98a12;
-  --gold-4: #6b4205;
-  --neon-red: #ff2a4f;
-  --neon-pink: #ff4fd8;
-  --neon-gold: #ffd84d;
-  --neon-cyan: #3ff2ff;
-  --ink: #fff5e8;
-  --ink-dim: #d7a9b2;
-  --panel: rgba(20, 0, 6, .72);
-  --card-red: #d0102e;
-  --card-black: #15151a;
-  --font-deco: 'Bungee', 'Dela Gothic One', sans-serif;
-  --font-neon: 'Dela Gothic One', 'Bungee', sans-serif;
-  --font-card: 'Cinzel', 'Times New Roman', serif;
-  --font-jp: 'Zen Kaku Gothic New', 'Yu Gothic', 'Hiragino Sans', sans-serif;
-  --font-suit: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', serif;
+  --bg: #050505;
+  --bg-hi: #101010;
+  --bg-deep: #000000;
+  --gold: #cba95f;
+  --gold-hi: #f1deaa;
+  --gold-soft: rgba(203, 169, 95, .5);
+  --gold-line: rgba(203, 169, 95, .3);
+  --ivory: #f5eedb;
+  --ivory-dim: rgba(245, 238, 219, .6);
+  --ink: #10241c;
+  --card: #fdfbf6;
+  --red: #b3262e;
+  --coral: #ffb1a3;
+  --panel: rgba(6, 6, 6, .72);
+
+  --font: "Koku Mincho", "刻明朝", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho",
+    "Noto Serif CJK JP", "Noto Serif JP", "MS PMincho", serif;
+  --font-suit: "Koku Mincho", "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", serif;
+  --rule: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 9'><path d='M0 4.5H108M132 4.5H240' stroke='%23cba95f' stroke-opacity='.6'/><path d='M120 .5 124.5 4.5 120 8.5 115.5 4.5z' fill='%23cba95f'/></svg>");
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
-  font-family: var(--font-jp);
-  color: var(--ink);
-  background: var(--bg-3);
+  position: relative;
+  background: radial-gradient(120% 95% at 50% 38%, var(--bg-hi) 0%, var(--bg) 46%, var(--bg-deep) 100%) fixed;
+  color: var(--ivory);
+  font-family: var(--font);
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
+  word-break: auto-phrase;
+  line-break: strict;
 }
 [hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
 
-/* ラスベガスの夜：深紅のスポットライト＋放射状の光＋きらめき */
-.vegas {
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 40%, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
-  background-attachment: fixed;
-}
-.vegas::before {
-  content: '';
+/* 黒大理石の壁紙 */
+.club::before {
+  content: "";
   position: fixed;
   inset: 0;
-  pointer-events: none;
   z-index: 0;
-  background:
-    repeating-conic-gradient(from 0deg at 50% 40%, rgba(255, 200, 60, .045) 0 4deg, transparent 4deg 12deg);
-  mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 70%);
+  pointer-events: none;
+  background: url("../images/wallpaper.jpg") center / cover no-repeat;
 }
-.vegas::after {
-  content: '';
+/* 卓上のベッティングサークルのような同心円 */
+.club::after {
+  content: "";
   position: fixed;
   inset: 0;
-  pointer-events: none;
   z-index: 0;
-  background-image:
-    radial-gradient(circle, rgba(255, 240, 200, .55) 0 1px, transparent 1.5px),
-    radial-gradient(circle, rgba(255, 120, 160, .4) 0 1px, transparent 1.5px);
-  background-size: 140px 140px, 90px 90px;
-  background-position: 0 0, 45px 60px;
-  animation: twinkle 3s ease-in-out infinite alternate;
+  pointer-events: none;
+  background: repeating-radial-gradient(circle at 50% 56%, transparent 0 150px, rgba(203, 169, 95, .075) 150px 151px);
+  -webkit-mask-image: radial-gradient(circle at 50% 56%, #000 0 45%, transparent 85%);
+  mask-image: radial-gradient(circle at 50% 56%, #000 0 45%, transparent 85%);
 }
-@keyframes twinkle { from { opacity: .35; } to { opacity: .9; } }
 
-.gold-text {
-  background: linear-gradient(180deg, #fffbe6 0%, var(--gold-2) 42%, var(--gold-3) 58%, #fff0a8 100%);
+/* テーブル縁の二重線 */
+.frame {
+  position: fixed;
+  inset: 14px;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid var(--gold-soft);
+  border-radius: 26px;
+}
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--gold-line);
+  border-radius: 21px;
+}
+@media (max-width: 640px) {
+  .frame { inset: 8px; border-radius: 18px; }
+  .frame::after { inset: 4px; border-radius: 14px; }
+}
+
+/* 文字 */
+.gold-text { color: var(--gold-hi); }
+.deco { letter-spacing: .2em; }
+.mono-text {
+  background: linear-gradient(180deg, #ffffff, #9a9a9a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.deco { font-family: var(--font-deco); letter-spacing: .04em; }
 .suit { font-family: var(--font-suit); font-variant-emoji: text; }
 
-/* ネオンサイン */
-.neon {
-  font-family: var(--font-deco);
-  color: #fff;
-  /* 光の広がりは文字サイズに比例（小さい文字がにじまないように） */
-  text-shadow:
-    0 0 .03em #fff,
-    0 0 .1em var(--nc, var(--neon-red)),
-    0 0 .22em var(--nc, var(--neon-red)),
-    0 0 .45em var(--nc, var(--neon-red));
-}
-.neon.pink { --nc: var(--neon-pink); }
-.neon.gold { --nc: #ff9d00; color: #ffe680; }
-.neon.cyan { --nc: var(--neon-cyan); }
-.neon.flicker { animation: flicker 6s linear infinite; }
-@keyframes flicker {
-  0%, 18%, 20%, 50%, 52%, 100% { opacity: 1; }
-  19%, 51% { opacity: .55; }
+/* ダイヤ付きの飾り線 */
+.rule {
+  display: block;
+  width: min(300px, 60%);
+  height: 9px;
+  margin: clamp(6px, 1vw, 14px) auto;
+  background: var(--rule) center / 100% 100% no-repeat;
 }
 
-/* 電球が流れるマーキー枠：.marquee > .marquee-inner */
-.marquee {
-  --bulb: 20px;
-  position: relative;
-  padding: var(--bulb);
-  border-radius: calc(var(--bulb) * .9);
-  background:
-    radial-gradient(circle, #fffbe6 0 18%, var(--neon-gold) 28%, rgba(255, 170, 0, .35) 42%, transparent 52%) 0 0 / var(--bulb) var(--bulb),
-    linear-gradient(180deg, #7a0a1e, #3a0410);
-  box-shadow: 0 0 0 2px var(--gold-3), 0 0 26px rgba(255, 190, 40, .45), 0 10px 30px rgba(0, 0, 0, .6);
-  animation: chase .5s steps(1) infinite;
-}
-.marquee-inner {
-  position: relative;
-  border-radius: calc(var(--bulb) * .45);
-  background: linear-gradient(180deg, #1c0007, #0a0003);
-  box-shadow: inset 0 0 0 2px var(--gold-3), inset 0 0 24px rgba(0, 0, 0, .8);
-}
-@keyframes chase {
-  0% { background-position: 0 0, 0 0; }
-  50% { background-position: calc(var(--bulb) / 2) 0, 0 0; }
-}
-
-/* 飾り線 */
-.ornament {
-  display: flex;
-  align-items: center;
-  gap: .8em;
-  color: var(--gold-2);
-}
-.ornament::before, .ornament::after {
-  content: '';
-  flex: 1;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--neon-red), var(--gold-2), var(--neon-red), transparent);
-  box-shadow: 0 0 8px var(--neon-red);
+/* 金の二重線で囲む箱（利用規約やQRの枠と同じ） */
+.gold-frame {
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--gold), 0 0 0 5px var(--bg), 0 0 0 6px var(--gold-soft), 0 20px 40px rgba(0, 0, 0, .4);
 }
 
 /* ボタン */
 .btn {
-  font-family: var(--font-jp);
-  font-weight: 900;
-  font-size: 1rem;
-  border: 2px solid #fff3b0;
-  color: #3a1400;
-  background: linear-gradient(180deg, #fff3b0, var(--gold-2) 50%, var(--gold-3));
-  padding: .6em 1.5em;
-  border-radius: 999px;
+  appearance: none;
   cursor: pointer;
-  box-shadow: 0 3px 0 var(--gold-4), 0 0 18px rgba(255, 200, 50, .45), 0 6px 16px rgba(0, 0, 0, .5);
-  transition: transform .1s, filter .2s;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(15px, 1.5vw, 18px);
+  letter-spacing: .18em;
+  text-indent: .18em;
+  padding: .7em 2em;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+  color: var(--ink);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+  transition: transform .15s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, filter .2s;
   white-space: nowrap;
 }
-.btn:hover:not(:disabled) { filter: brightness(1.1); }
-.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--gold-4), 0 0 12px rgba(255, 200, 50, .4); }
-.btn:disabled { filter: grayscale(.9) brightness(.5); cursor: not-allowed; }
-.btn.ghost { background: rgba(0, 0, 0, .45); color: var(--gold-1); border-color: var(--gold-3); box-shadow: none; }
-.btn.red {
-  background: linear-gradient(180deg, #ff6b83, #e0103a 50%, #8c0020);
-  color: #fff;
-  border-color: #ffc2cd;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
-  box-shadow: 0 3px 0 #4d0012, 0 0 22px rgba(255, 42, 79, .7), 0 6px 16px rgba(0, 0, 0, .5);
+.btn:hover:not(:disabled) { box-shadow: 0 8px 26px rgba(0, 0, 0, .35), 0 0 22px rgba(203, 169, 95, .4); transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { filter: grayscale(.8) brightness(.5); cursor: not-allowed; }
+.btn.ghost { border-color: var(--gold-soft); background: rgba(4, 32, 26, .35); color: var(--ivory); box-shadow: none; }
+.btn.ghost:hover:not(:disabled) { border-color: var(--gold); background: rgba(203, 169, 95, .12); }
+.btn.danger { border-color: var(--red); background: var(--red); color: #fff; }
+.btn.small { font-size: clamp(12px, 1.1vw, 14px); padding: .5em 1.2em; letter-spacing: .1em; text-indent: .1em; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+
+/* 入力欄 */
+input[type=text], input[type=number], input[type=email], input[type=password], select {
+  font-family: var(--font);
+  font-size: 1rem;
+  letter-spacing: .04em;
+  padding: .55em .9em;
+  border-radius: 12px;
+  border: 1px solid var(--gold-soft);
+  background: rgba(245, 238, 219, .07);
+  color: var(--ivory);
+  width: 100%;
+  transition: border-color .2s ease, background-color .2s ease;
 }
-.btn.danger { background: linear-gradient(180deg, #e8667a, #a3132b); color: #fff; border-color: #f2a0aa; box-shadow: 0 2px 0 #5c0715, 0 6px 16px rgba(0, 0, 0, .4); }
-.btn.small { font-size: .85rem; padding: .4em 1em; }
+input:hover, select:hover { border-color: var(--gold); }
+input:focus, select:focus { border-color: var(--gold-hi); background: rgba(245, 238, 219, .12); outline: none; }
+input::placeholder { color: rgba(245, 238, 219, .42); }
+select option { color: var(--ink); background: #fff; }
 
 /* エフェクト用 canvas */
 .fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
@@ -171,13 +170,12 @@ body {
   bottom: 0;
   transform: translateX(-50%);
   z-index: 100;
-  border-radius: 6px 6px 0 0 !important;
-  opacity: .8;
-  background: rgba(200, 16, 46, .85);
+  background: rgba(179, 38, 46, .85);
   color: #fff;
   font-size: 12px;
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: 6px 6px 0 0;
+  opacity: .8;
   font-family: sans-serif;
   pointer-events: none;
 }
@@ -205,71 +203,61 @@ body {
   -webkit-backface-visibility: hidden;
   border-radius: calc(var(--cw) * .07);
   overflow: hidden;
-  box-shadow: 0 calc(var(--cw) * .04) calc(var(--cw) * .12) rgba(0, 0, 0, .55);
+  box-shadow: 0 calc(var(--cw) * .1) calc(var(--cw) * .22) rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 0, 0, .2);
 }
 .pcard-front {
-  background: linear-gradient(155deg, #fffef8 0%, #f4ecd4 100%);
-  color: var(--card-black);
-  border: calc(var(--cw) * .012) solid #cdb978;
+  background: var(--card);
+  color: var(--ink);
 }
-.pcard.red .pcard-front { color: var(--card-red); }
-.pcard-front::after {
-  content: '';
-  position: absolute;
-  inset: 5%;
-  border: 1px solid rgba(160, 122, 28, .35);
-  border-radius: calc(var(--cw) * .04);
-  pointer-events: none;
-}
+.pcard.red .pcard-front { color: var(--red); }
+
+/* 裏面：黒×金の二重線とダイヤ */
 .pcard-back {
   transform: rotateY(180deg);
-  border: calc(var(--cw) * .035) solid #f6efdc;
   background:
-    repeating-linear-gradient(45deg, rgba(255, 201, 51, .32) 0 1.5px, transparent 1.5px 11px),
-    repeating-linear-gradient(-45deg, rgba(255, 201, 51, .32) 0 1.5px, transparent 1.5px 11px),
-    radial-gradient(circle at 50% 50%, #2b2b30, #050506);
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 calc(var(--cw) * .09), rgba(203, 169, 95, .12) calc(var(--cw) * .09) calc(var(--cw) * .095)),
+    radial-gradient(circle at 50% 45%, #1b1b1b, #050505 70%);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.pcard-back::before {
-  content: '';
+.pcard-back::before,
+.pcard-back::after {
+  content: "";
   position: absolute;
-  inset: 6%;
-  border: calc(var(--cw) * .01) solid var(--gold-2);
-  border-radius: calc(var(--cw) * .04);
+  border-radius: calc(var(--cw) * .045);
+  pointer-events: none;
 }
+.pcard-back::before { inset: 6%; border: 1px solid var(--gold-soft); }
+.pcard-back::after { inset: calc(6% + 5px); border: 1px solid var(--gold-line); }
 .back-emblem {
-  font-family: var(--font-suit);
-  font-variant-emoji: text;
-  color: var(--gold-2);
-  font-size: calc(var(--cw) * .16);
-  line-height: 1.05;
-  text-align: center;
-  width: calc(var(--cw) * .5);
-  height: calc(var(--cw) * .5);
-  border-radius: 50%;
-  border: calc(var(--cw) * .012) solid var(--gold-2);
-  background: radial-gradient(circle, #c8102e, #5a0014);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-shadow: 0 0 6px rgba(255, 201, 51, .6);
+  position: relative;
+  width: calc(var(--cw) * .26);
+  height: calc(var(--cw) * .26);
+  transform: rotate(45deg);
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 calc(var(--cw) * .08) rgba(203, 169, 95, .35);
 }
+.back-emblem::after {
+  content: "";
+  position: absolute;
+  inset: 28%;
+  background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+}
+
 .corner {
   position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
   line-height: 1;
-  font-family: var(--font-card);
-  font-weight: 700;
+  font-family: var(--font);
   font-size: calc(var(--cw) * .13);
   z-index: 1;
 }
 .corner.tl { top: 7%; left: 8%; }
 .corner.br { bottom: 7%; right: 8%; transform: rotate(180deg); }
-.corner .cs { font-size: calc(var(--cw) * .12); margin-top: .1em; }
+.corner .cs { font-size: calc(var(--cw) * .12); margin-top: .12em; }
 .center {
   position: absolute;
   inset: 0;
@@ -278,17 +266,17 @@ body {
   align-items: center;
   justify-content: center;
 }
-.big-suit { font-size: calc(var(--cw) * .4); line-height: 1; }
+.big-suit { font-size: calc(var(--cw) * .38); line-height: 1; }
 .big-num {
-  font-family: var(--font-card);
-  font-weight: 900;
+  font-family: var(--font);
   font-size: calc(var(--cw) * .34);
-  line-height: 1.05;
+  line-height: 1.1;
+  letter-spacing: .04em;
 }
 
-/* 当選時の金の光 */
+/* 当選カード：選択中のトランプと同じ金の縁取り */
 .pcard.glow .pcard-front {
-  box-shadow: 0 0 0 calc(var(--cw) * .02) var(--gold-2), 0 0 calc(var(--cw) * .3) rgba(255, 216, 77, .85), 0 calc(var(--cw) * .04) calc(var(--cw) * .12) rgba(0, 0, 0, .55);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--gold), 0 24px 44px rgba(0, 0, 0, .55), 0 0 calc(var(--cw) * .3) rgba(203, 169, 95, .45);
 }
 
 /* ログイン画面 */
@@ -299,26 +287,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(10, 0, 4, .88);
+  background: rgba(0, 0, 0, .86);
 }
 .login-box {
-  width: min(380px, 92vw);
-  padding: 28px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #3a0612, #14000a);
-  border: 1px solid var(--gold-3);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+  width: min(380px, 88vw);
+  padding: 30px;
+  background: #080808;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-.login-box h2 { margin: 0 0 4px; text-align: center; }
-.login-box input {
-  font-size: 1rem;
-  padding: .6em .8em;
-  border-radius: 8px;
-  border: 1px solid var(--gold-3);
-  background: rgba(0, 0, 0, .3);
-  color: var(--ink);
+.login-box h2 { margin: 0 0 6px; text-align: center; font-weight: 400; }
+.login-error { color: var(--coral); font-size: .9rem; min-height: 1.2em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
-.login-error { color: #ff9aa8; font-size: .9rem; min-height: 1.2em; }

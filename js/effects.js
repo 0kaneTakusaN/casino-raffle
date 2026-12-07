@@ -1,6 +1,6 @@
 // 紙吹雪・コインのエフェクト（canvas）
 
-const COLORS = ['#f7e7a1', '#d4af37', '#ffffff', '#c8102e', '#1f8a5b', '#ffd84d'];
+const COLORS = ['#f1deaa', '#cba95f', '#f5eedb', '#ffffff', '#b3262e', '#9a9a9a'];
 const MAX_PARTICLES = 700;
 
 export class Fx {
@@ -94,14 +94,14 @@ export class Fx {
         ctx.scale(Math.max(sx, 0.08), 1);
         const r = q.size;
         const g = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
-        g.addColorStop(0, '#fff6c8');
-        g.addColorStop(0.5, '#e2bb3f');
-        g.addColorStop(1, '#8a6414');
+        g.addColorStop(0, '#fbf0cc');
+        g.addColorStop(0.5, '#cba95f');
+        g.addColorStop(1, '#6e5426');
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = '#6e5210';
+        ctx.strokeStyle = '#5a4520';
         ctx.lineWidth = 1.5;
         ctx.stroke();
       } else {

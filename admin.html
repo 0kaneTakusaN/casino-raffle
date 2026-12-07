@@ -8,11 +8,12 @@
   <link rel="stylesheet" href="css/admin.css">
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
-<body class="vegas admin">
+<body class="club admin">
+  <div class="frame" aria-hidden="true"></div>
   <div class="a-wrap">
     <header class="a-header">
       <div>
-        <div class="deco gold-text a-logo">RAFFLE ADMIN</div>
+        <div class="mono-text a-logo">RAFFLE ADMIN</div>
         <div class="a-sub">抽選会 管理画面</div>
       </div>
       <div class="a-head-actions">
@@ -126,7 +127,7 @@
   </div>
 
   <div class="login-overlay" id="login" hidden>
-    <form class="login-box" id="loginForm">
+    <form class="login-box gold-frame" id="loginForm">
       <h2 class="gold-text deco">ADMIN LOGIN</h2>
       <input type="email" id="loginEmail" placeholder="メールアドレス" autocomplete="username" required>
       <input type="password" id="loginPw" placeholder="パスワード" autocomplete="current-password" required>
