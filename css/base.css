@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Shippori+Mincho+B1:wght@500;700;800&display=swap');
+
+:root {
+  --felt-1: #13684a;
+  --felt-2: #0b4231;
+  --felt-3: #04211a;
+  --gold-1: #fbefb8;
+  --gold-2: #d4af37;
+  --gold-3: #a07a1c;
+  --gold-4: #5e450c;
+  --ink: #f3ecd6;
+  --ink-dim: #a9bfae;
+  --card-red: #c8102e;
+  --card-black: #15151a;
+  --font-deco: 'Cinzel', 'Shippori Mincho B1', 'Yu Mincho', serif;
+  --font-jp: 'Shippori Mincho B1', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  --font-suit: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--font-jp);
+  color: var(--ink);
+  background: var(--felt-3);
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+
+/* フェルトのテーブル */
+.felt {
+  background:
+    radial-gradient(ellipse at 50% 35%, var(--felt-1) 0%, var(--felt-2) 50%, var(--felt-3) 100%);
+  background-attachment: fixed;
+}
+.felt::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-radial-gradient(circle at 17% 23%, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px),
+    repeating-radial-gradient(circle at 71% 67%, rgba(0, 0, 0, .05) 0 1px, transparent 1px 4px);
+  z-index: 0;
+}
+
+.gold-text {
+  background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-3) 62%, var(--gold-1) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.deco { font-family: var(--font-deco); letter-spacing: .08em; }
+.suit { font-family: var(--font-suit); font-variant-emoji: text; }
+
+/* 金の飾り線 */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  color: var(--gold-2);
+}
+.ornament::before, .ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+}
+
+/* ボタン */
+.btn {
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: 1rem;
+  border: 1px solid var(--gold-1);
+  color: #2a1e05;
+  background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+  padding: .6em 1.5em;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--gold-4), 0 6px 16px rgba(0, 0, 0, .4);
+  transition: transform .1s, filter .2s;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 var(--gold-4), 0 3px 8px rgba(0, 0, 0, .4); }
+.btn:disabled { filter: grayscale(.9) brightness(.55); cursor: not-allowed; }
+.btn.ghost { background: rgba(0, 0, 0, .35); color: var(--gold-1); border-color: var(--gold-3); box-shadow: none; }
+.btn.danger { background: linear-gradient(180deg, #e8667a, #a3132b); color: #fff; border-color: #f2a0aa; box-shadow: 0 2px 0 #5c0715, 0 6px 16px rgba(0, 0, 0, .4); }
+.btn.small { font-size: .85rem; padding: .4em 1em; }
+
+/* エフェクト用 canvas */
+.fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+.mode-badge {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  z-index: 100;
+  border-radius: 0 0 6px 6px !important;
+  opacity: .8;
+  background: rgba(200, 16, 46, .85);
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: sans-serif;
+  pointer-events: none;
+}
+
+/* ---------- トランプ ---------- */
+.pcard {
+  --cw: 160px;
+  width: var(--cw);
+  height: calc(var(--cw) * 1.4);
+  perspective: calc(var(--cw) * 6);
+  position: relative;
+  flex: none;
+}
+.pcard-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.3, .7, .3, 1.15);
+}
+.pcard.face-down .pcard-inner { transform: rotateY(180deg); }
+.pcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: calc(var(--cw) * .07);
+  overflow: hidden;
+  box-shadow: 0 calc(var(--cw) * .04) calc(var(--cw) * .12) rgba(0, 0, 0, .55);
+}
+.pcard-front {
+  background: linear-gradient(155deg, #fffef8 0%, #f4ecd4 100%);
+  color: var(--card-black);
+  border: calc(var(--cw) * .012) solid #cdb978;
+}
+.pcard.red .pcard-front { color: var(--card-red); }
+.pcard-front::after {
+  content: '';
+  position: absolute;
+  inset: 5%;
+  border: 1px solid rgba(160, 122, 28, .35);
+  border-radius: calc(var(--cw) * .04);
+  pointer-events: none;
+}
+.pcard-back {
+  transform: rotateY(180deg);
+  border: calc(var(--cw) * .035) solid #f6efdc;
+  background:
+    repeating-linear-gradient(45deg, rgba(212, 175, 55, .3) 0 1.5px, transparent 1.5px 11px),
+    repeating-linear-gradient(-45deg, rgba(212, 175, 55, .3) 0 1.5px, transparent 1.5px 11px),
+    radial-gradient(circle at 50% 50%, #9a1530, #4a0714);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pcard-back::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border: calc(var(--cw) * .01) solid var(--gold-2);
+  border-radius: calc(var(--cw) * .04);
+}
+.back-emblem {
+  font-family: var(--font-suit);
+  font-variant-emoji: text;
+  color: var(--gold-2);
+  font-size: calc(var(--cw) * .16);
+  line-height: 1.05;
+  text-align: center;
+  width: calc(var(--cw) * .5);
+  height: calc(var(--cw) * .5);
+  border-radius: 50%;
+  border: calc(var(--cw) * .012) solid var(--gold-2);
+  background: radial-gradient(circle, #6e0d20, #33040d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 0 6px rgba(212, 175, 55, .5);
+}
+.corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  font-family: var(--font-deco);
+  font-weight: 700;
+  font-size: calc(var(--cw) * .13);
+  z-index: 1;
+}
+.corner.tl { top: 7%; left: 8%; }
+.corner.br { bottom: 7%; right: 8%; transform: rotate(180deg); }
+.corner .cs { font-size: calc(var(--cw) * .12); margin-top: .1em; }
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.big-suit { font-size: calc(var(--cw) * .4); line-height: 1; }
+.big-num {
+  font-family: var(--font-deco);
+  font-weight: 900;
+  font-size: calc(var(--cw) * .34);
+  line-height: 1.05;
+}
+
+/* 当選時の金の光 */
+.pcard.glow .pcard-front {
+  box-shadow: 0 0 0 calc(var(--cw) * .02) var(--gold-2), 0 0 calc(var(--cw) * .25) rgba(251, 239, 184, .75), 0 calc(var(--cw) * .04) calc(var(--cw) * .12) rgba(0, 0, 0, .55);
+}
+
+/* ログイン画面 */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 18, 13, .85);
+}
+.login-box {
+  width: min(380px, 92vw);
+  padding: 28px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #0d4a36, #062b20);
+  border: 1px solid var(--gold-3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.login-box h2 { margin: 0 0 4px; text-align: center; }
+.login-box input {
+  font-size: 1rem;
+  padding: .6em .8em;
+  border-radius: 8px;
+  border: 1px solid var(--gold-3);
+  background: rgba(0, 0, 0, .3);
+  color: var(--ink);
+}
+.login-error { color: #ff9aa8; font-size: .9rem; min-height: 1.2em; }

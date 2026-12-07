@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>抽選会 管理画面</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body class="felt admin">
+  <div class="a-wrap">
+    <header class="a-header">
+      <div>
+        <div class="deco gold-text a-logo">RAFFLE ADMIN</div>
+        <div class="a-sub">抽選会 管理画面</div>
+      </div>
+      <div class="a-head-actions">
+        <a class="btn" href="screen.html" target="_blank">投影画面を開く</a>
+        <button class="btn ghost small" id="btnLogout">ログアウト</button>
+      </div>
+    </header>
+
+    <div class="a-grid">
+      <!-- 進行 -->
+      <section class="panel">
+        <h2>抽選会の進行</h2>
+        <div class="session-status" id="sessionStatus"></div>
+        <div class="row">
+          <button class="btn" id="btnStartSession">抽選会を開始</button>
+          <button class="btn ghost" id="btnEndSession">抽選会を終了</button>
+        </div>
+        <p class="help">抽選の操作（START・再抽選・取り消し）は投影画面で行います。</p>
+      </section>
+
+      <!-- 受付 -->
+      <section class="panel">
+        <h2>参加受付</h2>
+        <div class="big-stat"><span id="poolCount">0</span><small> / 400 人</small></div>
+        <div class="join-box">
+          <div class="qr" id="qrAdmin"></div>
+          <div class="join-info">
+            <div class="lbl">参加ページのURL（NFCタグに書き込む）</div>
+            <div class="url-row">
+              <input type="text" id="joinUrl" readonly>
+              <button class="btn small" id="btnCopy">コピー</button>
+            </div>
+            <p class="help">NFCが使えないスマホの人には、このQRコードを読み取ってもらいます。</p>
+          </div>
+        </div>
+        <div class="manual">
+          <button class="btn" id="btnIssue">番号を手動で発行</button>
+          <span class="help">スマホを持っていない人向け。出た番号を紙に書いて渡してください。</span>
+        </div>
+        <div class="issued" id="issued" hidden>
+          <div class="issued-code" id="issuedCode"></div>
+          <div class="help">この番号を紙に書いて渡してください</div>
+        </div>
+        <div class="row" id="demoTools" hidden>
+          <button class="btn ghost small" id="btnDummy">ダミー参加者を30人追加（デモ用）</button>
+        </div>
+      </section>
+
+      <!-- 設定 -->
+      <section class="panel wide">
+        <h2>表示と賞の設定</h2>
+        <div class="form-grid">
+          <label>カジノ名<input type="text" id="cfgCasino" placeholder="例：GRAND CASINO"></label>
+          <label>抽選会タイトル<input type="text" id="cfgTitle" placeholder="例：ラッキー抽選会"></label>
+          <label>クラス名・団体名<input type="text" id="cfgOrg" placeholder="例：3年2組"></label>
+        </div>
+        <h3>賞 <span class="help">（上から順に抽選します。一番下が最後＝1等など）</span></h3>
+        <table class="prize-table">
+          <thead><tr><th>順番</th><th>賞の名前</th><th>当選人数</th><th>景品</th><th></th></tr></thead>
+          <tbody id="prizeRows"></tbody>
+        </table>
+        <div class="row">
+          <button class="btn ghost small" id="btnAddPrize">＋ 賞を追加</button>
+        </div>
+        <div class="row save-row">
+          <button class="btn" id="btnSave">設定を保存</button>
+          <span class="save-msg" id="saveMsg"></span>
+        </div>
+      </section>
+
+      <!-- 当選履歴 -->
+      <section class="panel wide">
+        <div class="panel-head">
+          <h2>当選履歴</h2>
+          <button class="btn ghost small" id="btnCsvWinners">CSVで保存</button>
+        </div>
+        <div class="table-wrap">
+          <table class="list">
+            <thead><tr><th>回</th><th>賞</th><th>景品</th><th>当選番号</th><th>時刻</th></tr></thead>
+            <tbody id="drawRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 参加者一覧 -->
+      <section class="panel wide">
+        <div class="panel-head">
+          <h2>参加者一覧</h2>
+          <button class="btn ghost small" id="btnCsvParticipants">CSVで保存</button>
+        </div>
+        <div class="table-wrap">
+          <table class="list">
+            <thead><tr><th>番号</th><th>参加時刻</th><th>方法</th><th>当選</th></tr></thead>
+            <tbody id="participantRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- その他 -->
+      <section class="panel">
+        <h2>Firebaseの使用量</h2>
+        <p class="help" id="usageText"></p>
+      </section>
+
+      <section class="panel danger-zone">
+        <h2>データのリセット</h2>
+        <p class="help">参加者・番号・当選履歴をすべて消します（表示と賞の設定は残ります）。リハーサルの後に使ってください。<strong>元に戻せません。</strong></p>
+        <button class="btn danger" id="btnReset">全データをリセット</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="login-overlay" id="login" hidden>
+    <form class="login-box" id="loginForm">
+      <h2 class="gold-text deco">ADMIN LOGIN</h2>
+      <input type="email" id="loginEmail" placeholder="メールアドレス" autocomplete="username" required>
+      <input type="password" id="loginPw" placeholder="パスワード" autocomplete="current-password" required>
+      <div class="login-error" id="loginError"></div>
+      <button class="btn" type="submit">ログイン</button>
+    </form>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

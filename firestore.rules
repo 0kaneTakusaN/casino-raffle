@@ -1,0 +1,63 @@
+rules_version = '2';
+
+// ============================================================
+//  Firestore セキュリティルール
+//  isAdmin() のリストに、管理者アカウントのメールアドレスを入れてから公開すること
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'staff@casino.2026'   // ← 管理者のメールアドレス（複数可）
+        ];
+    }
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // 表示設定・進行状況・抽選結果：誰でも読める、管理者だけ書ける
+    match /config/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /state/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /draws/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /meta/winners { allow read: if true; allow write: if isAdmin(); }
+
+    // 払い出し済み番号の一覧：参加者は「1つ追加」だけできる
+    match /meta/pool {
+      allow read: if true;
+      allow create: if isAdmin() || (signedIn()
+        && request.resource.data.keys().hasOnly(['used'])
+        && request.resource.data.used.size() == 1);
+      allow update: if isAdmin() || (signedIn()
+        && request.resource.data.keys().hasOnly(['used'])
+        && request.resource.data.used.size() == resource.data.used.size() + 1
+        && request.resource.data.used.size() <= 400
+        && request.resource.data.used.hasAll(resource.data.used));
+      allow delete: if isAdmin();
+    }
+
+    // 参加者：自分の番号を1つだけ作れる。当選情報などの変更は管理者だけ
+    match /participants/{code} {
+      allow read: if true;
+      allow create: if isAdmin() || (signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.number == code
+        && request.resource.data.won == false
+        && request.resource.data.manual == false
+        && !exists(/databases/$(database)/documents/devices/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/devices/$(request.auth.uid)).data.number == code
+        && getAfter(/databases/$(database)/documents/meta/pool).data.used.hasAny([code]));
+      allow update, delete: if isAdmin();
+    }
+
+    // 端末と番号の対応：本人と管理者だけ読める
+    match /devices/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && getAfter(/databases/$(database)/documents/participants/$(request.resource.data.number)).data.uid == uid;
+      allow update, delete: if isAdmin();
+    }
+  }
+}

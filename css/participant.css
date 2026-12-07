@@ -1,0 +1,123 @@
+.participant .wrap {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.p-header { margin-bottom: 14px; }
+.p-casino { font-size: 1.7rem; font-weight: 900; line-height: 1.2; }
+.p-header .ornament { font-size: .8rem; margin: 6px 0; }
+.p-title { font-size: 1.1rem; font-weight: 700; color: var(--gold-1); }
+
+main { flex: 1; }
+
+.p-label { margin: 6px 0 12px; color: var(--ink-dim); font-size: .95rem; }
+.card-holder { display: flex; justify-content: center; }
+.card-holder .pcard { --cw: min(52vw, 220px); }
+.p-code {
+  font-family: var(--font-deco);
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin: 14px 0 6px;
+  letter-spacing: .1em;
+  color: var(--gold-1);
+}
+
+.status {
+  margin: 14px 0;
+  padding: 14px 12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, .3);
+  border: 1px solid rgba(212, 175, 55, .35);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-weight: 700;
+}
+.status.live { border-color: var(--gold-2); box-shadow: 0 0 18px rgba(212, 175, 55, .25); }
+.status.drawing {
+  font-size: 1.5rem;
+  color: var(--gold-1);
+  border-color: var(--gold-2);
+  animation: pulse 0.8s ease-in-out infinite;
+}
+.dots::after { content: ''; animation: dots 1.2s steps(4) infinite; }
+@keyframes dots {
+  0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(212, 175, 55, .3); }
+  50% { box-shadow: 0 0 28px rgba(251, 239, 184, .7); }
+}
+
+.pcard.shaking { animation: shake .35s ease-in-out infinite; }
+@keyframes shake {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  25% { transform: rotate(-2.5deg) translateY(-3px); }
+  75% { transform: rotate(2.5deg) translateY(-3px); }
+}
+
+.won-banner {
+  margin: 14px 0 0;
+  padding: 16px 12px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(212, 175, 55, .22), rgba(0, 0, 0, .35));
+  border: 2px solid var(--gold-2);
+  box-shadow: 0 0 24px rgba(212, 175, 55, .35);
+}
+.won-head { font-size: 1.8rem; font-weight: 900; }
+.won-prize { font-size: 1.5rem; font-weight: 800; color: var(--gold-1); margin-top: 4px; }
+.won-item { font-size: 1.05rem; margin-top: 4px; }
+.won-note { margin-top: 10px; font-size: .9rem; color: var(--ink); background: rgba(200, 16, 46, .5); border-radius: 8px; padding: 6px; }
+
+.p-hint { font-size: .8rem; color: var(--ink-dim); line-height: 1.6; }
+.p-footer { font-size: .8rem; color: var(--ink-dim); margin-top: 12px; }
+
+.p-message { padding: 40px 0; line-height: 1.8; }
+.p-message .big { font-size: 1.4rem; font-weight: 800; color: var(--gold-1); }
+.err-detail { font-size: .85rem; color: #ffb3bd; }
+.spinner {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  border: 4px solid rgba(212, 175, 55, .25);
+  border-top-color: var(--gold-2);
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 当選オーバーレイ */
+.win-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(60, 40, 0, .96), rgba(0, 0, 0, .98));
+  animation: fadein .4s ease;
+  overflow: hidden;
+}
+.win-rays {
+  position: absolute;
+  width: 220vmax;
+  height: 220vmax;
+  background: repeating-conic-gradient(from 0deg, rgba(251, 239, 184, .16) 0 8deg, transparent 8deg 20deg);
+  animation: rotate 14s linear infinite;
+}
+.win-box { position: relative; text-align: center; padding: 20px; animation: pop .6s cubic-bezier(.2, 1.6, .4, 1); }
+.win-title { font-size: 2.8rem; font-weight: 900; line-height: 1.1; }
+.win-sub { font-size: 1.1rem; font-weight: 700; margin: 6px 0 10px; }
+.win-prize { font-size: 2.2rem; font-weight: 800; }
+.win-item { font-size: 1.1rem; margin: 4px 0 16px; }
+.win-card { display: flex; justify-content: center; margin-bottom: 20px; }
+.win-card .pcard { --cw: min(40vw, 170px); }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }

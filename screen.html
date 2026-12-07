@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>抽選会 投影画面</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/screen.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body class="felt screen">
+  <div class="layout">
+    <header class="s-header">
+      <div class="s-brand">
+        <div class="s-casino deco gold-text" id="casinoName"></div>
+        <div class="s-org" id="orgName"></div>
+      </div>
+      <div class="s-title" id="title"></div>
+      <div class="s-stats">
+        <div><span class="lbl">参加者</span><span class="val" id="statCount">0</span>人</div>
+        <div><span class="lbl">抽選対象</span><span class="val" id="statEligible">0</span>人</div>
+      </div>
+    </header>
+
+    <main class="s-main">
+      <section class="stage">
+        <!-- 待機中 -->
+        <div class="view" id="viewWaiting">
+          <div class="w-head deco gold-text">NEXT DRAW</div>
+          <div class="w-sub">次回の抽選会をお楽しみに</div>
+          <div class="w-join">
+            <div class="w-qr" id="qrWaiting"></div>
+            <div class="w-text">
+              <p class="w-big">スマホをNFCタグに<br>タッチして参加！</p>
+              <p>タッチできない方はQRコードから</p>
+              <p class="w-small">参加は無料・番号は2日間有効</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 抽選中 -->
+        <div class="view" id="viewDraw" hidden>
+          <div class="prize-banner">
+            <div class="pb-round" id="pbRound"></div>
+            <div class="pb-name gold-text" id="pbName"></div>
+            <div class="pb-item" id="pbItem"></div>
+            <div class="pb-count" id="pbCount"></div>
+          </div>
+          <div class="table-area" id="tableArea">
+            <div class="rays" id="rays"></div>
+            <div class="cards" id="cards"></div>
+          </div>
+          <div class="s-message" id="message"></div>
+        </div>
+
+        <!-- 全賞終了 -->
+        <div class="view" id="viewFinished" hidden>
+          <div class="w-head deco gold-text">THANK YOU</div>
+          <div class="w-sub" id="finishedText"></div>
+          <p class="f-note">当選した方は、スマホの画面を景品受付で見せてください</p>
+        </div>
+      </section>
+
+      <aside class="winners-panel">
+        <div class="wp-title deco gold-text">WINNERS</div>
+        <div class="wp-round" id="wpRound"></div>
+        <div class="wp-list" id="winnersList"></div>
+      </aside>
+    </main>
+
+    <footer class="controls" id="controls">
+      <div class="c-group">
+        <button class="btn" id="btnStart">START</button>
+        <button class="btn ghost" id="btnNext">次の賞へ ▶</button>
+        <button class="btn ghost" id="btnUndo">取り消し</button>
+        <select id="prizeSelect" title="賞を選ぶ"></select>
+      </div>
+      <div class="c-group">
+        <button class="btn ghost small" id="btnSession"></button>
+        <button class="btn ghost small" id="btnSound"></button>
+        <button class="btn ghost small" id="btnFull">⛶ 全画面</button>
+        <a class="btn ghost small" href="admin.html" target="_blank">管理画面</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="login-overlay" id="login" hidden>
+    <form class="login-box" id="loginForm">
+      <h2 class="gold-text deco">ADMIN LOGIN</h2>
+      <input type="email" id="loginEmail" placeholder="メールアドレス" autocomplete="username" required>
+      <input type="password" id="loginPw" placeholder="パスワード" autocomplete="current-password" required>
+      <div class="login-error" id="loginError"></div>
+      <button class="btn" type="submit">ログイン</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <canvas class="fx-canvas" id="fx"></canvas>
+  <script type="module" src="js/screen.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+.screen { overflow: hidden; }
+.screen .layout {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* ---------- ヘッダー ---------- */
+.s-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 1.2vh 2.4vw;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .15));
+  border-bottom: 2px solid var(--gold-3);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .4), 0 4px 0 var(--gold-4);
+}
+.s-casino { font-size: 2.6vw; font-weight: 900; line-height: 1.1; }
+.s-org { font-size: 1.1vw; color: var(--ink-dim); }
+.s-title { font-size: 2.4vw; font-weight: 800; color: var(--gold-1); text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+.s-stats { justify-self: end; display: flex; gap: 1.6vw; font-size: 1.1vw; color: var(--ink-dim); }
+.s-stats .lbl { margin-right: .4em; }
+.s-stats .val { font-family: var(--font-deco); font-weight: 900; font-size: 2.1vw; color: var(--gold-1); margin-right: .15em; }
+
+/* ---------- メイン ---------- */
+.s-main {
+  display: grid;
+  grid-template-columns: 1fr 21vw;
+  min-height: 0;
+}
+.stage {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2vh 2vw;
+}
+
+/* 待機画面 */
+.w-head { font-size: 7vw; font-weight: 900; line-height: 1; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .6)); }
+.w-sub { font-size: 2.2vw; font-weight: 700; margin: 1.5vh 0 4vh; }
+.w-join {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  padding: 2.5vh 3vw;
+  border-radius: 1.5vw;
+  background: rgba(0, 0, 0, .35);
+  border: 2px solid var(--gold-3);
+}
+.w-qr { background: #fff; padding: .6vw; border-radius: .8vw; line-height: 0; }
+.w-qr .qr-img { width: 15vw; height: 15vw; image-rendering: pixelated; }
+.w-text { font-size: 1.5vw; line-height: 1.7; }
+.w-text p { margin: 0; }
+.w-big { font-size: 2.4vw; font-weight: 800; color: var(--gold-1); margin-bottom: 1vh !important; line-height: 1.4; }
+.w-small { color: var(--ink-dim); font-size: 1.2vw; }
+.qr-fallback { color: #333; font-size: 12px; line-height: 1.4; padding: 8px; max-width: 200px; word-break: break-all; }
+.f-note { font-size: 1.6vw; color: var(--ink-dim); }
+
+/* 賞の表示 */
+#viewDraw { justify-content: flex-start; }
+.prize-banner { text-align: center; margin-bottom: 1vh; }
+.pb-round { font-size: 1.2vw; color: var(--ink-dim); letter-spacing: .1em; }
+.pb-name { font-size: 4.4vw; font-weight: 800; line-height: 1.15; filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .6)); }
+.pb-item { font-size: 1.9vw; font-weight: 700; }
+.pb-count {
+  display: inline-block;
+  margin-top: .6vh;
+  font-size: 1.2vw;
+  padding: .15em 1.2em;
+  border-radius: 999px;
+  border: 1px solid var(--gold-3);
+  color: var(--gold-1);
+}
+
+/* カード置き場 */
+.table-area {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.cards {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 20px;
+  z-index: 1;
+}
+.cards .pcard { --cw: inherit; }
+.cards .pcard.clickable { cursor: pointer; }
+.cards .pcard.clickable:hover .pcard-front { outline: 3px dashed rgba(255, 255, 255, .5); outline-offset: 4px; }
+
+/* 配る演出 */
+.pcard { transition: transform .45s cubic-bezier(.2, .8, .3, 1), opacity .45s; }
+.pcard.deal-start { transform: translateY(-70vh) rotate(-25deg) scale(.5); opacity: 0; }
+.cards.suspense .pcard { animation: hover-bob .5s ease-in-out infinite alternate; }
+.cards.suspense .pcard:nth-child(2n) { animation-delay: -.25s; }
+.cards.suspense .pcard .pcard-back { box-shadow: 0 0 calc(var(--cw) * .2) rgba(251, 239, 184, .55); }
+@keyframes hover-bob {
+  from { transform: translateY(0) rotate(-1.5deg); }
+  to { transform: translateY(-10px) rotate(1.5deg); }
+}
+.pcard.shake { animation: shake .3s ease-in-out infinite; }
+@keyframes shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-4deg) translateY(-6px); }
+  75% { transform: rotate(4deg) translateY(-6px); }
+}
+.pcard.glow { animation: win-pop .5s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes win-pop { from { transform: scale(.85); } }
+
+/* 後光 */
+.rays {
+  position: absolute;
+  width: 160vmax;
+  height: 160vmax;
+  left: 50%;
+  top: 50%;
+  margin: -80vmax 0 0 -80vmax;
+  background: repeating-conic-gradient(from 0deg, rgba(251, 239, 184, .09) 0 6deg, transparent 6deg 18deg);
+  mask-image: radial-gradient(circle, #000 0%, transparent 45%);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 45%);
+  opacity: 0;
+  transition: opacity 1s;
+  animation: rotate 30s linear infinite;
+  pointer-events: none;
+}
+.rays.on { opacity: 1; }
+@keyframes rotate { to { transform: rotate(360deg); } }
+
+.s-message { font-size: 1.8vw; font-weight: 700; min-height: 2.6em; text-align: center; padding-top: .5vh; }
+.s-message small { font-size: .6em; color: var(--ink-dim); font-weight: 500; }
+.dots::after { content: ''; display: inline-block; width: 1.5em; text-align: left; animation: dots 1.2s steps(4) infinite; }
+@keyframes dots {
+  0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; }
+}
+
+/* ---------- 当選者一覧 ---------- */
+.winners-panel {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2vh 1.2vw;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .25));
+  border-left: 2px solid var(--gold-3);
+}
+.wp-title { font-size: 1.8vw; font-weight: 900; text-align: center; }
+.wp-round { text-align: center; color: var(--ink-dim); font-size: 1vw; margin-bottom: 1.4vh; }
+.wp-group { margin-bottom: 1.6vh; }
+.wp-prize {
+  font-size: 1.2vw;
+  font-weight: 800;
+  color: var(--gold-1);
+  border-bottom: 1px solid var(--gold-4);
+  padding-bottom: .3vh;
+  margin-bottom: .8vh;
+}
+.wp-codes { display: flex; flex-wrap: wrap; gap: .5vw; }
+.chip {
+  font-family: var(--font-deco);
+  font-weight: 900;
+  font-size: 1.35vw;
+  background: #fbf6e6;
+  color: var(--card-black);
+  border-radius: .4vw;
+  padding: .15em .45em;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .4);
+}
+.chip.red { color: var(--card-red); }
+.chip .suit { margin-right: .1em; }
+.wp-empty { color: var(--ink-dim); font-size: 1vw; text-align: center; margin-top: 2vh; }
+
+/* ---------- 操作バー ---------- */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, .55);
+  border-top: 1px solid var(--gold-4);
+}
+.c-group { display: flex; align-items: center; gap: 10px; }
+#btnStart { font-family: var(--font-deco); font-size: 1.3rem; padding: .45em 2.2em; letter-spacing: .12em; }
+#prizeSelect {
+  font-family: var(--font-jp);
+  font-size: .95rem;
+  padding: .45em .6em;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, .4);
+  color: var(--gold-1);
+  border: 1px solid var(--gold-3);
+}
+a.btn { text-decoration: none; display: inline-block; }
+.btn.pulse { animation: btn-pulse 1.6s ease-in-out infinite; }
+@keyframes btn-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(212, 175, 55, 0); }
+  50% { box-shadow: 0 0 18px rgba(212, 175, 55, .8); }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 80px;
+  transform: translateX(-50%);
+  z-index: 150;
+  background: rgba(120, 10, 25, .95);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+  max-width: 80vw;
+}

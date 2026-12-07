@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04211a">
+  <title>抽選会 参加ページ</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/participant.css">
+</head>
+<body class="felt participant">
+  <div class="wrap">
+    <header class="p-header">
+      <div class="p-casino deco gold-text" id="casinoName"></div>
+      <div class="ornament"><span class="suit">♠ ♥ ♦ ♣</span></div>
+      <div class="p-title" id="title"></div>
+    </header>
+
+    <main>
+      <section id="loading" class="p-message">
+        <div class="spinner"></div>
+        <p>参加受付中…</p>
+      </section>
+
+      <section id="ticket" hidden>
+        <p class="p-label">あなたの参加番号</p>
+        <div class="card-holder" id="cardHolder"></div>
+        <p class="p-code" id="codeText"></p>
+
+        <div class="won-banner" id="wonBanner" hidden>
+          <div class="won-head deco gold-text">WINNER</div>
+          <div class="won-prize" id="wonPrize"></div>
+          <div class="won-item" id="wonItem"></div>
+          <div class="won-note">この画面を景品受付のスタッフに見せてください</div>
+        </div>
+
+        <div class="status" id="status"></div>
+        <p class="p-hint">この番号は2日間有効です。画面を閉じても、もう一度タグにタッチすれば同じ番号が表示されます。</p>
+      </section>
+
+      <section id="full" class="p-message" hidden>
+        <p class="big">本日の受付は終了しました</p>
+        <p>参加番号がすべて埋まりました。ご来場ありがとうございました！</p>
+      </section>
+
+      <section id="reset" class="p-message" hidden>
+        <p>抽選データがリセットされました。</p>
+        <button class="btn" onclick="location.reload()">もう一度参加する</button>
+      </section>
+
+      <section id="error" class="p-message" hidden>
+        <p>読み込みに失敗しました。</p>
+        <p class="err-detail" id="errorDetail"></p>
+        <button class="btn" onclick="location.reload()">再読み込み</button>
+      </section>
+    </main>
+
+    <footer class="p-footer" id="orgName"></footer>
+  </div>
+
+  <div class="win-overlay" id="winOverlay" hidden>
+    <div class="win-rays"></div>
+    <div class="win-box">
+      <div class="win-title deco gold-text">JACKPOT!</div>
+      <div class="win-sub">当選おめでとうございます！</div>
+      <div class="win-prize gold-text" id="winPrize"></div>
+      <div class="win-item" id="winItem"></div>
+      <div class="win-card" id="winCard"></div>
+      <button class="btn" id="winClose">閉じる</button>
+    </div>
+  </div>
+
+  <canvas class="fx-canvas" id="fx"></canvas>
+  <script type="module" src="js/participant.js"></script>
+</body>
+</html>
