@@ -26,6 +26,7 @@ async function main() {
   $('#demoTools').hidden = api.mode !== 'demo';
   api.onAdmin((user) => {
     $('#login').hidden = !!user;
+    document.body.classList.toggle('locked', !user);
     if (user && !started) start();
   });
 }
@@ -39,7 +40,10 @@ $('#loginForm').addEventListener('submit', async (e) => {
     $('#loginError').textContent = friendlyError(err);
   }
 });
-$('#btnLogout').addEventListener('click', () => api.logout());
+$('#btnLogout').addEventListener('click', async () => {
+  await api.logout();
+  location.reload(); // 画面に残ったデータを消す
+});
 
 function start() {
   started = true;

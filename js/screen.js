@@ -29,6 +29,7 @@ async function main() {
   showModeBadge(api);
   api.onAdmin((user) => {
     $('#login').hidden = !!user;
+    document.body.classList.toggle('locked', !user);
     if (user && !started) start();
   });
 }

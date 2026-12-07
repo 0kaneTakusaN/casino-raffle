@@ -287,8 +287,11 @@ select option { color: var(--ink); background: #fff; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, .86);
+  background: transparent;
 }
+/* ログインするまで中身は一切見せない（壁紙と枠だけ） */
+.locked .a-wrap,
+.locked .layout { visibility: hidden; }
 .login-box {
   width: min(380px, 88vw);
   padding: 30px;
